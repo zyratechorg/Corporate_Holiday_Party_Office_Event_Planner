@@ -74,7 +74,7 @@
                 <path d="m3 7 9 6 9-6"/>
               </svg>
             </div>
-            <div>
+            <div class="contact-details">
               <h3>Email</h3>
               <p>
                 <a href="mailto:hello@vantaevents.example">hello@vantaevents.example</a>
@@ -87,7 +87,7 @@
                 <path d="M6.5 3h3l1.5 4-2 1.5a15 15 0 0 0 6.5 6.5l1.5-2 4 1.5v3c0 1.1-.9 2-2 2C11.5 19.5 4.5 12.5 4.5 5c0-1.1.9-2 2-2z"/>
               </svg>
             </div>
-            <div>
+            <div class="contact-details">
               <h3>Phone</h3>
               <p>
                 <a href="tel:+910000000000">+91 00000 00000</a>
@@ -101,7 +101,7 @@
                 <circle cx="12" cy="10" r="2.5"/>
               </svg>
             </div>
-            <div>
+            <div class="contact-details">
               <h3>Location</h3>
               <p>100 Financial Plaza, Suite 500, San Francisco, CA 94111</p>
             </div>
@@ -166,22 +166,55 @@
                   placeholder="+91 00000 00000">
               </div>
               <div class="form-group">
-                <label for="eventType">Event Type</label>
+                <label for="eventType">Types of Events Offered</label>
                 <select id="eventType" required>
-                  <option value="">Select event</option>
-                  <option>Corporate Holiday Party</option>
-                  <option>Office Celebration</option>
-                  <option>Networking Event</option>
-                  <option>Corporate Dinner</option>
-                  <option>Product Launch</option>
+                  <option value="">Select Event Type</option>
+                  <option>Corporate Holiday Party (Year-End &amp; Winter Gala)</option>
+                  <option>Office Celebration &amp; Milestone Bash</option>
+                  <option>Team-Building Retreat &amp; Workshop</option>
+                  <option>Annual Corporate Award Ceremony</option>
+                  <option>Executive Dinner &amp; VIP Hospitality</option>
+                  <option>Rooftop / Waterfront Cocktail Mixer</option>
                 </select>
               </div>
+              <div class="form-group">
+                <label for="locationPreference">Preferred Location &amp; Venue</label>
+                <select id="locationPreference" required>
+                  <option value="">Select Location Preference</option>
+                  <option>San Francisco - Financial District Grand Ballroom</option>
+                  <option>San Francisco - SoMa Skyline Rooftop / Modern Loft</option>
+                  <option>Silicon Valley - Tech Studio &amp; Campus Space</option>
+                  <option>Napa Valley &amp; Sonoma Wine Country Estate</option>
+                  <option>East Bay - Waterfront Pavilion / Pier</option>
+                  <option>Multi-City Nationwide (NYC, Chicago, Austin, Seattle)</option>
+                  <option>Need Expert Venue Recommendation</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="guestCount">Estimated Guest Count</label>
+                <input
+                  id="guestCount"
+                  type="text"
+                  placeholder="e.g. 150 guests">
+              </div>
               <div class="form-group full">
-                <label for="eventDetails">Event Details</label>
+                <label style="margin-bottom:8px;display:block">Services Included (Select All That Apply)</label>
+                <div class="services-checkbox-grid">
+                  <label class="services-checkbox-item"><input type="checkbox" checked> <span>Full Event Planning &amp; Concept</span></label>
+                  <label class="services-checkbox-item"><input type="checkbox" checked> <span>Venue Sourcing &amp; Booking</span></label>
+                  <label class="services-checkbox-item"><input type="checkbox" checked> <span>Thematic Décor, Staging &amp; Lighting</span></label>
+                  <label class="services-checkbox-item"><input type="checkbox" checked> <span>Gourmet Catering &amp; Bar</span></label>
+                  <label class="services-checkbox-item"><input type="checkbox" checked> <span>Live Entertainment &amp; DJs</span></label>
+                  <label class="services-checkbox-item"><input type="checkbox" checked> <span>Interactive Team Activities</span></label>
+                  <label class="services-checkbox-item"><input type="checkbox" checked> <span>On-Site Event Management</span></label>
+                </div>
+              </div>
+              <div class="form-group full">
+                <label for="eventDetails">Event Brief &amp; Vision</label>
                 <textarea
                   id="eventDetails"
                   required
-                  placeholder="Tell us your event date, guest count, preferred location, budget and vision..."></textarea>
+                  placeholder="Tell us about your target date, venue preferences, catering vision, entertainment ideas, and event goals..."></textarea>
               </div>
             </div>
             <button class="btn btn-primary" type="submit">
@@ -197,78 +230,105 @@
       <div class="container">
         <div class="section-heading reveal">
           <div class="eyebrow">What Happens Next</div>
-          <h2>Three simple steps to get started.</h2>
+          <h2>Three simple steps to your completed event.</h2>
         </div>
         <div class="grid-3">
           <article class="service-card reveal">
             <div class="service-icon">01</div>
             <h3>Share Your Brief</h3>
-            <p>Tell us about the occasion, date, guest count and budget.</p>
+            <p>Tell us your occasion, target date, guest count, location preference, and budget parameters.</p>
           </article>
           <article class="service-card reveal">
             <div class="service-icon">02</div>
-            <h3>Review Options</h3>
-            <p>We prepare venue, catering and experience recommendations.</p>
+            <h3>Curated Proposal</h3>
+            <p>Receive handpicked venue options, catering menus, décor concepts, and entertainment packages.</p>
           </article>
           <article class="service-card reveal">
             <div class="service-icon">03</div>
-            <h3>Enjoy The Event</h3>
-            <p>Our team handles the planning and event-day details.</p>
+            <h3>Flawless Celebration</h3>
+            <p>Our on-site production team manages the entire event day so your team can celebrate together.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3 SPLIT SECTION -->
+    <!-- 3 SPLIT SECTION: EVENT CONSULTATION -->
     <section class="section">
       <div class="container split">
         <div class="split-image reveal">
           <img
-            src="assets/images/contact_venue.jpg"
-            alt="Elegant corporate event venue">
+            src="assets/images/contact_planning_consult.jpg"
+            alt="Corporate team and event planners consulting together at planning table"
+            loading="lazy">
         </div>
         <div class="split-content reveal">
-          <div class="eyebrow">Event Planning</div>
-          <h2>Tell us the vision. We'll handle the details.</h2>
+          <div class="eyebrow">Event Planning Consultation</div>
+          <h2>Tell us the vision. We'll handle every detail.</h2>
           <p>
-            Whether you are planning a 40-person leadership dinner
-            or a 500-person company celebration, our team can build
-            the event around your requirements.
+            Whether planning an intimate 40-person executive dinner, a 200-person team-building retreat,
+            or an 800-person holiday gala, our planning directors build the event around your requirements.
           </p>
+          <ul class="check-list">
+            <li>
+              <span class="check">✓</span>
+              <strong>Dedicated Single Contact:</strong>
+              <span class="check-desc">Direct point of contact from brief to load-out.</span>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <strong>Transparent Itemized Pricing:</strong>
+              <span class="check-desc">Detailed quotes with zero hidden surcharges.</span>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <strong>Exclusive Venue Access:</strong>
+              <span class="check-desc">Ballrooms, lofts, and estates across SF and national hubs.</span>
+            </li>
+          </ul>
           <button class="btn btn-primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-            Start With The Form
+            Start With The Form Above
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 4 EVENT SUPPORT -->
+    <!-- 4 SERVICES INCLUDED BREAKDOWN -->
     <section class="section section-white">
       <div class="container">
         <div class="section-heading reveal">
-          <div class="eyebrow">Event Support</div>
-          <h2>What we can coordinate for you.</h2>
+          <div class="eyebrow">Services Included</div>
+          <h2>Comprehensive management for every occasion.</h2>
         </div>
-        <div class="grid-4">
+        <div class="grid-3">
           <article class="service-card reveal">
             <div class="service-icon">V</div>
-            <h3>Venue</h3>
-            <p>Shortlist, negotiation and booking coordination.</p>
+            <h3>Venue Booking &amp; Sourcing</h3>
+            <p>Ballrooms, rooftops, lofts, and wine country estates with contract negotiation.</p>
           </article>
           <article class="service-card reveal">
             <div class="service-icon">C</div>
-            <h3>Catering</h3>
-            <p>Menus, dietary requirements and service planning.</p>
+            <h3>Gourmet Catering &amp; Bar</h3>
+            <p>Plated multi-course menus, chef stations, dietary care, and mixology bars.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">D</div>
+            <h3>Thematic Décor &amp; Staging</h3>
+            <p>Architectural lighting, branded backdrops, stage builds, and floral styling.</p>
           </article>
           <article class="service-card reveal">
             <div class="service-icon">E</div>
-            <h3>Entertainment</h3>
-            <p>Music, performances, hosts and production.</p>
+            <h3>Live Entertainment &amp; DJs</h3>
+            <p>Concert-grade sound systems, party bands, corporate DJs, and professional MCs.</p>
           </article>
           <article class="service-card reveal">
-            <div class="service-icon">G</div>
-            <h3>Guests</h3>
-            <p>RSVP, headcount, seating and guest communication.</p>
+            <div class="service-icon">T</div>
+            <h3>Team-Building Activities</h3>
+            <p>Facilitated group challenges, interactive games, workshops, and recognition awards.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">M</div>
+            <h3>On-Site Event Management</h3>
+            <p>Day-of floor directors, timeline execution, vendor dispatch, and RSVP check-in.</p>
           </article>
         </div>
       </div>

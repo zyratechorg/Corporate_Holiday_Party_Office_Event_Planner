@@ -873,22 +873,31 @@ svg {
   line-height: 1.75;
 }
 
-#about .service-card,
-#portfolio .service-card,
-#pricing .service-card,
-#contact .service-card {
+.service-card,
+.service-card .service-body,
+.service-card.has-image .service-body {
   text-align: center;
+}
+
+.service-card:not(.has-image) {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-#about .service-card .service-icon,
-#portfolio .service-card .service-icon,
-#pricing .service-card .service-icon,
-#contact .service-card .service-icon {
+.service-card.has-image .service-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.service-card .service-icon {
   margin-left: auto;
   margin-right: auto;
+}
+
+.service-card .service-pill-row {
+  justify-content: center;
 }
 
 /* =========================================================
@@ -984,15 +993,30 @@ svg {
 
 .check-list {
   display: grid;
-  gap: 11px;
+  gap: 14px;
   margin-bottom: 25px;
 }
 
 .check-list li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  font-size: 12px;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.check-list strong {
+  min-width: 215px;
+  width: 215px;
+  flex-shrink: 0;
+  color: var(--text);
+  font-weight: 700;
+  display: inline-block;
+}
+
+.check-list .check-desc {
+  flex: 1;
+  color: var(--muted);
 }
 
 .check {
@@ -1006,6 +1030,7 @@ svg {
   place-items: center;
   font-size: 11px;
   font-weight: 900;
+  margin-top: 1px;
 }
 
 /* =========================================================
@@ -1309,7 +1334,10 @@ svg {
 }
 
 .home2-gallery-item img {
+  width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center center;
   transition: .7s;
 }
 
@@ -1581,7 +1609,16 @@ svg {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 45%, rgba(0, 0, 0, .25));
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 45%,
+    rgba(0, 0, 0, 0.45) 75%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
 }
 
 /* =========================================================
@@ -1596,6 +1633,8 @@ svg {
   transition: transform 0.45s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.45s ease, border-color 0.45s ease;
   display: flex;
   flex-direction: column;
+  text-align: center;
+  align-items: center;
   height: 100%;
 }
 
@@ -1607,9 +1646,11 @@ svg {
 
 .rating {
   display: flex;
+  justify-content: center;
   gap: 3px;
   color: var(--gold);
   margin-bottom: 15px;
+  width: 100%;
 }
 
 .testimonial p {
@@ -1618,14 +1659,19 @@ svg {
   line-height: 1.8;
   margin-bottom: 19px;
   flex-grow: 1;
+  text-align: center;
+  width: 100%;
 }
 
 .client {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   margin-top: auto;
   min-width: 0;
+  width: 100%;
+  text-align: left;
 }
 
 .client > div {
@@ -1740,20 +1786,23 @@ svg {
   display: grid;
   grid-template-columns: .72fr 1.28fr;
   gap: 27px;
+  align-items: start;
 }
 
 .contact-info {
-  display: grid;
-  gap: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .contact-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 17px;
-  padding: 20px;
+  padding: 22px 24px;
   display: flex;
-  gap: 13px;
+  align-items: center;
+  gap: 16px;
   box-shadow: var(--shadow);
   transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
 }
@@ -1765,9 +1814,9 @@ svg {
 }
 
 .contact-icon {
-  width: 43px;
-  height: 43px;
-  border-radius: 11px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
   background: rgba(116, 70, 232, .10);
   color: var(--primary);
   display: grid;
@@ -1783,19 +1832,33 @@ svg {
 }
 
 .contact-icon svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
+}
+
+.contact-details {
+  flex: 1;
+  min-width: 0;
 }
 
 .contact-card h3 {
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 700;
   margin-bottom: 4px;
 }
 
 .contact-card p {
   color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  word-break: break-word;
+}
+
+.contact-card a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .2s ease;
 }
 
 .contact-card a:hover {
@@ -1987,6 +2050,75 @@ svg {
 .form-group textarea {
   min-height: 125px;
   resize: vertical;
+}
+
+/* =========================================================
+   SERVICES CHECKBOX GRID (CONTACT FORM)
+   ========================================================= */
+.services-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 18px;
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .services-checkbox-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .services-checkbox-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+.services-checkbox-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-soft);
+  cursor: pointer;
+  line-height: 1.35;
+  user-select: none;
+  transition: color 0.2s ease;
+}
+
+.services-checkbox-item:hover {
+  color: var(--text);
+}
+
+.services-checkbox-item span {
+  flex: 1;
+}
+
+.services-checkbox-item input[type="checkbox"],
+.form-group input[type="checkbox"],
+.form-group input[type="radio"] {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 4px !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  box-shadow: none !important;
+}
+
+.services-checkbox-item input[type="checkbox"]:focus,
+.form-group input[type="checkbox"]:focus {
+  outline: 2px solid rgba(116, 70, 232, 0.45) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
 }
 
 /* =========================================================
@@ -3038,6 +3170,21 @@ svg {
   .contact-grid {
     grid-template-columns: 1fr;
   }
+  .split {
+    gap: 40px;
+  }
+  .split-image {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    border-radius: 22px;
+  }
+  .split-image img {
+    height: 360px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
 
   /* Mobile Centering for Tags, Headings, and Buttons */
   .eyebrow {
@@ -3070,11 +3217,54 @@ svg {
   }
 
   .check-list {
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 auto 28px;
     text-align: left;
-    width: fit-content;
-    max-width: 100%;
+    width: 100%;
+    max-width: 540px;
+    display: grid;
+    gap: 16px;
+  }
+
+  .check-list li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    column-gap: 12px;
+    row-gap: 3px;
+    align-items: start;
+    text-align: left;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .check-list .check {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 2px;
+  }
+
+  .check-list strong {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    width: 100%;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    display: block;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  .check-list .check-desc {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    width: 100%;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+    display: block;
+    text-align: left;
   }
 
   .section-heading {
@@ -3202,22 +3392,28 @@ svg {
     font-size: 9px;
   }
   .hero-visual {
-    min-height: 410px;
+    min-height: 330px;
   }
   .hero-image-main {
-    width: 93%;
-    height: 390px;
+    width: 100%;
+    height: 280px;
+    transform: none;
+    border-radius: 20px;
+  }
+  .hero-image-main img {
+    object-fit: cover;
+    object-position: center 30%;
   }
   .float-panel {
-    transform: scale(.88);
+    transform: scale(.84);
   }
   .event-status {
     left: -7px;
-    bottom: 22px;
+    bottom: 16px;
   }
   .venue-status {
     right: -7px;
-    top: 20px;
+    top: 14px;
   }
   .grid-3,
   .grid-2 {
@@ -3226,27 +3422,71 @@ svg {
   .grid-4 {
     grid-template-columns: 1fr 1fr;
   }
+  .image-card {
+    min-height: 260px;
+    border-radius: 18px;
+  }
+  .split {
+    gap: 32px;
+  }
+  .split-image {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 18px;
+  }
+  .split-image img {
+    height: 250px;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center 35%;
+  }
   .home2-gallery {
-    gap: 9px;
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
   .home2-gallery-item {
-    min-height: 180px;
+    min-height: 200px;
+    height: 220px;
+    border-radius: 18px;
   }
   .home2-gallery-item.tall {
-    min-height: 370px;
+    grid-row: auto;
+    min-height: 200px;
+    height: 220px;
+  }
+  .home2-gallery-item img {
+    object-position: center 30%;
   }
   .feature-row {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
   .feature-image {
-    height: 250px;
+    height: 220px;
+    border-radius: 18px;
   }
   .gallery {
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: 170px;
+    grid-template-columns: 1fr;
+    grid-auto-rows: 250px;
+    gap: 14px;
   }
   .gallery-item.large {
-    grid-row: span 1;
+    grid-row: auto;
+  }
+  .gallery-item {
+    border-radius: 18px;
+  }
+  .gallery-caption {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+  }
+  .gallery-caption strong {
+    font-size: 15px;
+  }
+  .gallery-caption span {
+    font-size: 11.5px;
   }
   .form-grid {
     grid-template-columns: 1fr;
@@ -3338,22 +3578,27 @@ svg {
     border-radius: 23px;
   }
   .stunning-stage {
-    min-height: 340px;
+    min-height: 320px;
   }
   .stunning-image-wrap {
-    width: 88%;
-    height: 275px;
+    width: 92%;
+    height: 260px;
+    border-radius: 20px;
+    transform: none;
   }
   .stunning-orbit {
-    width: 320px;
-    height: 320px;
+    width: 300px;
+    height: 300px;
   }
   .stunning-badge {
     right: 1%;
     top: 3%;
   }
+  .venue-card-image {
+    height: 200px;
+  }
   .service-card.has-image .service-image {
-    height: 175px;
+    height: 185px;
   }
   .service-card.has-image .service-body {
     padding: 21px 20px 23px;
@@ -3410,38 +3655,102 @@ svg {
     text-align: center;
   }
   .hero-visual {
-    min-height: 350px;
+    min-height: 270px;
   }
   .hero-image-main {
-    width: 94%;
-    height: 340px;
+    width: 100%;
+    height: 235px;
+    border-radius: 16px;
+  }
+  .hero-image-main img {
+    object-position: center 25%;
   }
   .float-panel {
-    transform: scale(.74);
+    transform: scale(.70);
   }
   .event-status {
-    left: -23px;
-    bottom: 4px;
+    left: -16px;
+    bottom: 2px;
   }
   .venue-status {
-    right: -23px;
-    top: 0;
+    right: -16px;
+    top: -2px;
   }
   .grid-4 {
     grid-template-columns: 1fr;
   }
+  .image-card {
+    min-height: 240px;
+    border-radius: 16px;
+  }
+  .split {
+    gap: 24px;
+  }
+  .split-image {
+    border-radius: 16px;
+  }
+  .split-image img {
+    height: 215px;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+  .check-list {
+    gap: 13px;
+    margin-bottom: 24px;
+  }
+  .check-list li {
+    column-gap: 10px;
+    row-gap: 2px;
+  }
+  .check-list strong {
+    font-size: 13px;
+  }
+  .check-list .check-desc {
+    font-size: 12px;
+  }
   .home2-gallery {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
   .home2-gallery-item {
-    min-height: 150px;
+    min-height: 180px;
+    height: 195px;
+    border-radius: 16px;
   }
   .home2-gallery-item.tall {
-    min-height: 310px;
+    grid-row: auto;
+    min-height: 180px;
+    height: 195px;
+  }
+  .feature-image {
+    height: 195px;
+    border-radius: 16px;
   }
   .gallery {
     grid-template-columns: 1fr;
-    grid-auto-rows: 220px;
+    grid-auto-rows: 240px;
+    gap: 12px;
+  }
+  .gallery-item {
+    border-radius: 16px;
+  }
+  .gallery-caption {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+  .gallery-caption strong {
+    font-size: 14px;
+  }
+  .gallery-caption span {
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .gallery-caption .badge-pill {
+    font-size: 9px;
+    padding: 3px 8px;
+    margin-bottom: 4px;
   }
   .footer-grid {
     grid-template-columns: 1fr;
@@ -3479,20 +3788,27 @@ svg {
     letter-spacing: -1.4px;
   }
   .stunning-stage {
-    min-height: 300px;
+    min-height: 270px;
   }
   .stunning-image-wrap {
-    width: 91%;
-    height: 235px;
-    border-radius: 20px;
+    width: 95%;
+    height: 215px;
+    border-radius: 18px;
+    transform: none;
   }
   .stunning-orbit {
-    width: 270px;
-    height: 270px;
+    width: 250px;
+    height: 250px;
   }
   .stunning-badge {
     right: 0;
     font-size: 9px;
+  }
+  .venue-card-image {
+    height: 190px;
+  }
+  .service-card.has-image .service-image {
+    height: 175px;
   }
 }
 
@@ -3508,12 +3824,38 @@ svg {
     font-size: 28px;
     letter-spacing: -1.1px;
   }
+  .hero-visual {
+    min-height: 250px;
+  }
+  .hero-image-main {
+    height: 215px;
+  }
   .hero-buttons {
     gap: 8px;
   }
   .hero-buttons .btn {
     width: 100%;
     flex: 1 1 100%;
+  }
+  .split-image img {
+    height: 195px;
+  }
+  .home2-gallery-item,
+  .home2-gallery-item.tall {
+    min-height: 170px;
+    height: 180px;
+  }
+  .feature-image {
+    height: 180px;
+  }
+  .gallery {
+    grid-auto-rows: 230px;
+  }
+  .stunning-stage {
+    min-height: 250px;
+  }
+  .stunning-image-wrap {
+    height: 195px;
   }
   .pricing-card.featured h3 {
     padding-right: 96px;
@@ -3522,6 +3864,227 @@ svg {
   .pricing-card .popular {
     max-width: 90px;
     font-size: 7px;
+  }
+}
+
+/* =========================================================
+   CLIENT CORRECTIONS ENHANCEMENTS: VENUES, SERVICES, LOCATIONS
+   ========================================================= */
+.gallery-caption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  z-index: 3;
+  color: #fff;
+  pointer-events: none;
+}
+
+.gallery-caption .badge-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(116, 70, 232, 0.95);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  margin-bottom: 6px;
+}
+
+.gallery-caption strong {
+  display: block;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.85);
+}
+
+.gallery-caption span {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.4;
+  margin-top: 3px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.85);
+}
+
+.venue-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.45s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.venue-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 45px rgba(10, 8, 23, 0.16), 0 0 25px rgba(116, 70, 232, 0.2);
+  border-color: rgba(230, 185, 128, 0.45);
+}
+
+.venue-card-image {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.venue-card-image img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.venue-card:hover .venue-card-image img {
+  transform: scale(1.08);
+}
+
+.venue-card-image .venue-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(10, 16, 32, 0.85);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.venue-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.venue-card-body h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.venue-card-body p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.venue-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.venue-meta-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.venue-meta-item strong {
+  color: var(--text);
+}
+
+.upcoming-season-box {
+  background: linear-gradient(135deg, rgba(116, 70, 232, 0.12), rgba(235, 203, 105, 0.12));
+  border: 1px solid rgba(116, 70, 232, 0.25);
+  border-radius: 20px;
+  padding: 28px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.upcoming-season-content h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.upcoming-season-content p {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.service-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.service-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(116, 70, 232, 0.08);
+  color: var(--primary);
+  border: 1px solid rgba(116, 70, 232, 0.15);
+}
+
+[data-theme="dark"] .service-pill {
+  background: rgba(116, 70, 232, 0.20);
+  color: #D9CEFF;
+}
+
+@media (max-width: 768px) {
+  .upcoming-season-box {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+}
+
+/* =========================================================
+   MOBILE & TOUCH HOVER FIX FOR IMAGES
+   Prevents sticky over-zoom on touch tap
+   ========================================================= */
+@media (hover: none), (max-width: 768px) {
+  .split-image:hover,
+  .hero-image-main:hover,
+  .image-card:hover,
+  .stunning-image-wrap:hover,
+  .home2-gallery-item:hover,
+  .feature-image:hover,
+  .gallery-item:hover,
+  .venue-card:hover {
+    transform: none !important;
+  }
+  .split-image:hover img,
+  .hero-image-main:hover img,
+  .image-card:hover img,
+  .stunning-image-wrap:hover img,
+  .home2-gallery-item:hover img,
+  .feature-image:hover img,
+  .gallery-item:hover img,
+  .venue-card:hover .venue-card-image img {
+    transform: none !important;
   }
 }
 

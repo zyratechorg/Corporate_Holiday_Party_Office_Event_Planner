@@ -42,6 +42,13 @@
   border-color: rgba(255, 255, 255, .12);
 }
 
+[data-theme="dark"] .form-group input[type="checkbox"],
+[data-theme="dark"] .form-group input[type="radio"] {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, .25) !important;
+  accent-color: var(--primary);
+}
+
 [data-theme="dark"] .form-group input::placeholder,
 [data-theme="dark"] .form-group textarea::placeholder {
   color: #6E7992;
@@ -66,3 +73,38 @@
 [data-theme="dark"] .timeline-dot {
   border-color: var(--bg);
 }
+
+/* =========================================================
+   EVENT GALLERY & CAPTION HIGH CONTRAST (DARK MODE)
+   ========================================================= */
+[data-theme="dark"] .gallery-item {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .gallery-item::after {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 45%,
+    rgba(7, 11, 21, 0.50) 75%,
+    rgba(7, 11, 21, 0.92) 100%
+  );
+}
+
+[data-theme="dark"] .gallery-caption strong {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.98), 0 0 12px rgba(0, 0, 0, 0.95) !important;
+}
+
+[data-theme="dark"] .gallery-caption span {
+  color: #F1F5F9 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98), 0 0 10px rgba(0, 0, 0, 0.90) !important;
+}
+
+[data-theme="dark"] .gallery-caption .badge-pill {
+  background: #7446E8;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.60);
+}
+
