@@ -3100,6 +3100,53 @@ svg {
   }
 }
 
+/* =========================================================
+   1024PX VIEWPORT FIX (e.g. iPad Pro 1024px View)
+   - Drastically reduces empty space UP and DOWN
+   - Prevents H1 text wrapping ('Impress.' coming down to line 3)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: auto !important;
+    padding: 18px 0 24px !important;
+  }
+  .hero-badge {
+    margin-bottom: 12px;
+  }
+  .hero h1,
+  .home2-copy h1 {
+    font-size: clamp(34px, 4.2vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin-bottom: 14px;
+  }
+  .hero-copy > p {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+  .hero-stats {
+    margin-top: 20px;
+  }
+  .hero-visual {
+    min-height: 430px;
+  }
+  .hero-image-main {
+    height: 410px;
+    top: 5px;
+  }
+  .home2-hero {
+    padding: 24px 0 28px !important;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1024px) {
+  .hero h1 span,
+  .home2-copy h1 span {
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 1000px) {
   :root {
     --nav-height: 70px;
